@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <title>Climate Intelligence Dashboard</title>
+</head>
+
+<body>
+  <div class="dashboard">
+    <!-- TOP SECTION: DARK MODE (RESULTS & CHART) -->
+    <section class="top-section">
+      <div class="result-container">
+        {% if insight %}
+        <div class="left-column">
+          <div class="chart-wrapper">
+            <div class="donut-chart {{ insight.status }}">
+              <div class="chart-center">
+                <span class="emoji">{{ insight.emoji }}</span>
+                <span class="label">{{ result }}</span>
+              </div>
+            </div>
+          </div>
+          <h2 class="status-title">{{ insight.level }}</h2>
+        </div>
+        <div class="result-info">
+          <div class="recommendation-box">
+            <p class="tag">💡 RECOMMENDATION</p>
+            <p class="advice">{{ insight.rekomendasi }}</p>
+          </div>
+          <div class="usage-info-card">
+            <p class="info-title">ℹ️ INFORMASI PENGGUNAAN</p>
+            <div class="info-steps">
+              <div class="info-step">
+                <span class="step-icon">📝</span>hdahfsfsnffnnnnenfnhdbffbfdnnfdfbdbnnjnjnjkndkjnjkdsnfjkdsnk
+                <div class="step-content">
+                  <strong>Isi Data</strong>
+                  <p>Masukkan angka Suhu, Emisi CO2, dan Luas Hutan pada kolom yang tersedia.</p>
+                </div>
+              </div>
+              <div class="info-step">
+                <span class="step-icon">🖱️</span>
+                <div class="step-content">
+                  <strong>Klik Tombol</strong>
+                  <p>Tekan tombol "Proses Analisis" untuk memproses data.</p>
+                </div>
+              </div>
+              <div class="info-step">
+                <span class="step-icon">🎨</span>
+                <div class="step-content">
+                  <strong>Lihat Warna</strong>
+                  <div class="color-legend">
+                    <span class="legend-item green">🟢 Hijau = Aman</span>
+                    <span class="legend-item yellow">⚠️ Kuning = Waspada</span>
+                    <span class="legend-item red">🔴 Merah = Bahaya</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+          <div class="donut-chart placeholder">
+            <div class="chart-center">
+              <span class="emoji">🌍</span>
+            </div>
+          </div>
+          <p>Ready to Analyze Environment Data</p>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- BOTTOM SECTION: LIGHT MODE (FORM PANEL) -->
+    <section class="bottom-section">
+      <div class="form-container">
+        <h3>Input Environmental Data</h3>
+        <form action="/predict" method="POST">
+          <div class="form-grid">
+            <div class="input-field">
+              <label for="avg_temp">Avg Temp (°C)</label>
+              <input type="number" step="0.1" name="avg_temp" id="avg_temp" placeholder="28.5" required />
+            </div>
+            <div class="input-field">
+              <label for="co2_emissions">CO2 (Tons/Capita)</label>
+              <input type="number" step="0.1" name="co2_emissions" id="co2_emissions" placeholder="4.2" required />
+            </div>
+            <div class="input-field">
+              <label for="forest_area">Forest Area (%)</label>
+              <input type="number" step="0.1" name="forest_area" id="forest_area" placeholder="30.0" required />
+            </div>
+          </div>
+          <button type="submit" class="submit-btn">PROSES ANALISIS</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</body>
+
+</html>
